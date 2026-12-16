@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator | FIKR.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .calculator {
+            width: 330px;
+            padding: 25px;
+            background: #1e293b;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #38bdf8;
+        }
+
+        #display {
+            width: 100%;
+            height: 65px;
+            margin-bottom: 18px;
+            border: none;
+            border-radius: 10px;
+            background: #0f172a;
+            color: white;
+            font-size: 28px;
+            text-align: right;
+            padding: 10px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            height: 55px;
+            border: none;
+            border-radius: 10px;
+            background: #334155;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #475569;
+            transform: scale(1.04);
+        }
+
+        .operator {
+            background: #2563eb;
+        }
+
+        .equal {
+            background: #16a34a;
+        }
+
+        .clear {
+            background: #dc2626;
+        }
+
+        .back {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .back a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <h2>Simple Calculator</h2>
+
+        <input type="text" id="display" value="0" readonly>
+
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">AC</button>
+            <button onclick="deleteNumber()">DEL</button>
+            <button class="operator" onclick="chooseOperator('%')">%</button>
+            <button class="operator" onclick="chooseOperator('/')">÷</button>
+
+            <button onclick="addNumber('7')">7</button>
+            <button onclick="addNumber('8')">8</button>
+            <button onclick="addNumber('9')">9</button>
+            <button class="operator" onclick="chooseOperator('*')">×</button>
+
+            <button onclick="addNumber('4')">4</button>
+            <button onclick="addNumber('5')">5</button>
+            <button onclick="addNumber('6')">6</button>
+            <button class="operator" onclick="chooseOperator('-')">−</button>
+
+            <button onclick="addNumber('1')">1</button>
+            <button onclick="addNumber('2')">2</button>
+            <button onclick="addNumber('3')">3</button>
+            <button class="operator" onclick="chooseOperator('+')">+</button>
+
+            <button onclick="addNumber('0')">0</button>
+            <button onclick="addNumber('.')">.</button>
+            <button onclick="calculate()" class="equal" style="grid-column: span 2;">=</button>
+        </div>
+
+        <div class="back">
+            <a href="project.html">← Back to Projects</a>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById("display");
+
+        let firstNumber = "";
+        let operator = "";
+        let shouldReset = false;
+
+        function addNumber(number) {
+            if (shouldReset) {
+                display.value = number === "." ? "0." : number;
+                shouldReset = false;
+                return;
+            }
+
+            if (number === "." && display.value.includes(".")) return;
+
+            if (display.value === "0" && number !== ".") {
+                display.value = number;
+            } else {
+                display.value += number;
+            }
+        }
+
+        function chooseOperator(selectedOperator) {
+            firstNumber = display.value;
+            operator = selectedOperator;
+            shouldReset = true;
+        }
+
+        function calculate() {
+            if (!operator || shouldReset) return;
+
+            const secondNumber = display.value;
+            const a = Number(firstNumber);
+            const b = Number(secondNumber);
+            let result;
+
+            switch (operator) {
+                case "+":
+                    result = a + b;
+                    break;
+                case "-":
+                    result = a - b;
+                    break;
+                case "*":
+                    result = a * b;
+                    break;
+                case "/":
+                    result = b === 0 ? "Cannot divide by zero" : a / b;
+                    break;
+                case "%":
+                    result = a % b;
+                    break;
+            }
+
+            display.value = typeof result === "number"
+                ? String(Number(result.toFixed(8)))
+                : result;
+
+            operator = "";
+            shouldReset = true;
+        }
+
+        function clearDisplay() {
+            display.value = "0";
+            firstNumber = "";
+            operator = "";
+            shouldReset = false;
+        }
+
+        function deleteNumber() {
+            if (shouldReset) {
+                display.value = "0";
+                shouldReset = false;
+                return;
+            }
+
+            display.value = display.value.length > 1
+                ? display.value.slice(0, -1)
+                : "0";
+        }
+    </script>
+
+</body>
+</html>

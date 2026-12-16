@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Registration System | FIKR.</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe, #f0fdfa);
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #1d4ed8;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            background: #1e40af;
+            padding: 11px 17px;
+            border-radius: 8px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1050px;
+            margin: 35px auto;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .intro h2 {
+            color: #1d4ed8;
+            margin-bottom: 10px;
+        }
+
+        .registration-card,
+        .records-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+        }
+
+        .registration-card h2,
+        .records-card h2 {
+            color: #1d4ed8;
+            margin-bottom: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #60a5fa;
+            border-color: transparent;
+        }
+
+        .gender-options {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            min-height: 45px;
+        }
+
+        .gender-options label {
+            font-weight: normal;
+        }
+
+        .gender-options input {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 8px;
+            background: #1d4ed8;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #1e40af;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .empty {
+            text-align: center;
+            color: #64748b;
+        }
+
+        footer {
+            background: #1d4ed8;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .registration-card,
+            .records-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Online Registration System</h1>
+        <a href="project.html">Back to Projects</a>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <h2>Student Registration</h2>
+            <p>Complete the form below to register for your course.</p>
+        </section>
+
+        <section class="registration-card">
+
+            <h2>Create Your Account</h2>
+
+            <form id="registrationForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName"
+                            placeholder="Enter your full name"
+                            minlength="3" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email"
+                            placeholder="example@gmail.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone"
+                            placeholder="09XXXXXXXX"
+                            pattern="09[0-9]{8}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <div class="gender-options">
+                            <label>
+                                <input type="radio" name="gender"
+                                    value="Male" required> Male
+                            </label>
+
+                            <label>
+                                <input type="radio" name="gender"
+                                    value="Female"> Female
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course">Select Course</label>
+                        <select id="course" required>
+                            <option value="">Choose a course</option>
+                            <option>Web Development</option>
+                            <option>Software Engineering</option>
+                            <option>Database Management</option>
+                            <option>Computer Networking</option>
+                            <option>Graphic Design</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password"
+                            placeholder="Create password"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword"
+                            placeholder="Confirm password"
+                            required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Register Now
+                </button>
+
+                <p id="message" class="message"></p>
+
+            </form>
+        </section>
+
+        <section class="records-card">
+
+            <h2>Registered Students</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Course</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentList">
+                        <tr>
+                            <td colspan="6" class="empty">
+                                No students registered yet.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 FIKR. Online Registration System</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById("registrationForm");
+        const studentList = document.getElementById("studentList");
+        const message = document.getElementById("message");
+
+        let students = JSON.parse(
+            localStorage.getItem("registeredStudents") || "[]"
+        );
+
+        function saveStudents() {
+            localStorage.setItem(
+                "registeredStudents",
+                JSON.stringify(students)
+            );
+        }
+
+        function displayStudents() {
+            studentList.innerHTML = "";
+
+            if (students.length === 0) {
+                studentList.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty">
+                            No students registered yet.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            students.forEach((student, index) => {
+                const row = document.createElement("tr");
+
+                [
+                    index + 1,
+                    student.name,
+                    student.email,
+                    student.phone,
+                    student.course
+                ].forEach(value => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                });
+
+                const actionCell = document.createElement("td");
+                const deleteButton = document.createElement("button");
+
+                deleteButton.textContent = "Delete";
+                deleteButton.className = "delete-btn";
+
+                deleteButton.addEventListener("click", () => {
+                    students = students.filter(
+                        item => item.id !== student.id
+                    );
+
+                    saveStudents();
+                    displayStudents();
+                });
+
+                actionCell.appendChild(deleteButton);
+                row.appendChild(actionCell);
+                studentList.appendChild(row);
+            });
+        }
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("fullName").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const course = document.getElementById("course").value;
+            const password = document.getElementById("password").value;
+            const confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+            const gender = document.querySelector(
+                'input[name="gender"]:checked'
+            );
+
+            const namePattern = /^[A-Za-z ]{3,}$/;
+            const passwordPattern =
+                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+
+            if (!namePattern.test(name)) {
+                message.textContent =
+                    "Name must contain at least 3 letters and spaces only.";
+                message.style.color = "#dc2626";
+                return;
+            }
+
+            if (!gender) {
+                message.textContent = "Please select your gender.";
+                message.style.color = "#dc2626";
+                return;
+            }
+
+            if (!passwordPattern.test(password)) {
+                message.textContent =
+                    "Password needs 8 characters, uppercase, lowercase, number and special character.";
+                message.style.color = "#dc2626";
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                message.textContent = "Passwords do not match.";
+                message.style.color = "#dc2626";
+                return;
+            }
+
+            if (students.some(student =>
+                student.email.toLowerCase() === email.toLowerCase()
+            )) {
+                message.textContent = "This email is already registered.";
+                message.style.color = "#dc2626";
+                return;
+            }
+
+            const student = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                phone: phone,
+                gender: gender.value,
+                course: course
+            };
+
+            students.push(student);
+
+            saveStudents();
+            displayStudents();
+
+            form.reset();
+
+            message.textContent =
+                "Registration completed successfully!";
+
+            message.style.color = "#16a34a";
+        });
+
+        displayStudents();
+    </script>
+
+</body>
+</html>
